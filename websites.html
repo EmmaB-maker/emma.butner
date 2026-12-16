@@ -94,6 +94,7 @@
                     <div class="website-tabs">
                         <div class="website-tab active" onclick="showFamilyTree()">Family Tree</div>
                         <div class="website-tab" onclick="showProfile()">Profile</div>
+                        <div class="website-tab" onclick="showDynamical()">Dynamical!</div>
                     </div>
                     <div class="screen-content">
                         <!-- Family Tree Website Header -->
@@ -200,6 +201,7 @@
             // Update active tab
             tabs[0].classList.remove('active');
             tabs[1].classList.add('active');
+            tabs[2].classList.remove('active');
             
             // Embed the Jade Butner website
             screenContent.innerHTML = `
@@ -209,7 +211,25 @@
 
                     </div>
                 </div>
-                <iframe src="https://jadebutner.github.io/productions.html" class="website-iframe" title="Jade Butner Productions"></iframe>
+                <iframe src="https://jadebutner.github.io/index.html" class="website-iframe" title="Jade Butner Productions"></iframe>
+            `;
+        }
+
+        function showDynamical() {
+            const screenContent = document.querySelector('.screen-content');
+            const tabs = document.querySelectorAll('.website-tab');
+        
+            tabs[0].classList.remove('active');
+            tabs[1].classList.remove('active');
+            tabs[2].classList.add('active');
+        
+            screenContent.innerHTML = `
+                <div class="profile-header">
+                    <div class="profile-header-title">
+                        <a href="https://emmab-maker.github.io/DynamicalSystems-Midterm/" class="contact-link" target="_blank">Website Link</a>
+                    </div>
+                </div>
+                <iframe src="https://emmab-maker.github.io/DynamicalSystems-Midterm/" class="website-iframe" title="Dynamical Systems Midterm"></iframe>
             `;
         }
 
@@ -229,7 +249,7 @@
                 if (iframe) iframe.src = 'https://jadebutner.github.io/';
             } else if (page === 'productions') {
                 if (navLinks[1]) navLinks[1].style.fontWeight = 'bold';
-                if (iframe) iframe.src = 'https://jadebutner.github.io/productions.html';
+                if (iframe) iframe.src = 'https://jadebutner.github.io/index.html';
             }
         }
 
@@ -238,8 +258,9 @@
             const screenContent = document.querySelector('.screen-content');
             const tabs = document.querySelectorAll('.website-tab');
             
-            tabs[0].classList.add('active');
-            tabs[1].classList.remove('active');
+            tabs[0].classList.remove('active');
+            tabs[1].classList.add('active');
+            tabs[2].classList.remove('active');
             
             screenContent.innerHTML = `
                 <div class="ft-header">
