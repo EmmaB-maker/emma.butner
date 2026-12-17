@@ -163,7 +163,6 @@
                         <p><strong>Butner, E.</strong>, Ross, M., Stefanucci, J. K., Creem-Regehr, S. H. (April, 2026). Effects of Perceptual-Motor Recalibration on Space and Time Perception in Virtual Reality. Presented at the University of Utah College of Social and Behavioral Science Research Day 2026.</p>
                         <p><strong>Butner, E.</strong>, Stefanucci, J. K., Creem-Regehr, S. H. (April, 2025). Effects of Perceptual-Motor Recalibration on Time Perception in Virtual Reality. Presented at the University of Utah College of Social and Behavioral Science Research Day 2025.</p>
                     </div>
-                    <button class="demo-launch-btn" id="launch-stepvr-btn">launch demo</button>
                 </div>
             </div>
 
@@ -194,6 +193,7 @@
                         <p>Detrich, A., <strong>Butner, E.</strong>, Kuper, K., Ruiz, D., Stefanucci, J. K., Creem-Regehr, S. H. (April, 2025). University of Utah Research Day.</p>
                         <p>Detrich, A., Whitaker, M., <strong>Butner, E.</strong>, Stefanucci, J. K., Creem-Regehr, S. H. (Nov, 2024). Psychonomic Society 65th Annual Meeting.</p>
                     </div>
+                    <button class="demo-launch-btn" id="launch-stepvr-btn">launch demo</button>
                 </div>
             </div>
 
@@ -307,14 +307,15 @@
 
     <!-- STEP VR Demo Modal -->
     <div id="stepvr-demo-modal" class="demo-modal">
-        <div class="demo-modal-header">
-            <span class="close-demo-modal" id="close-stepvr-modal">&times;</span>
-        </div>
-        <div class="demo-modal-body">
-            <iframe src="demo-stepvr.html" style="width:100%; height:100%; border:none;"></iframe>
+        <div class="demo-modal-content">
+            <div class="demo-modal-header">
+                <span class="close-demo-modal" id="close-stepvr-modal">&times;</span>
+            </div>
+            <div class="demo-modal-body">
+                <iframe src="demo-stepvr.html" style="width:100%; height:100%; border:none;"></iframe>
+            </div>
         </div>
     </div>
-</div>
 
     <footer>
         <div class="footer-line"></div>
@@ -415,7 +416,7 @@
             if (event.target === steparModal) closeStepArModalFunc();
         });
 
-        // Escape key closes both modals
+        // Escape key closes all modals
         document.addEventListener('keydown', function(e) {
             if (e.key === 'Escape') {
                 if (snacModal.style.display === 'flex') closeSnacModalFunc();
@@ -427,7 +428,6 @@
         // Theme Toggle with localStorage persistence
         const themeToggle = document.getElementById('theme-toggle');
 
-        // Check saved preference on page load
         const savedTheme = localStorage.getItem('theme');
         if (savedTheme === 'light') {
             document.body.classList.add('light-theme');
